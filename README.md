@@ -30,6 +30,13 @@ Set the number of sites, pages per site, viewport widths and monthly runs. A tea
 
 The planner can also prepare a Bash command. Review it before running. Executing the command calls [PageSnapshot](https://pagesnapshot.com/) and consumes API allowance. Use a fresh directory, supply the key locally as `PAGESNAPSHOT_API_KEY`, and only capture public URLs you have permission to use. Never put a key in a URL, repository or issue. Confirm current plan limits on the provider's website.
 
+## Request a worked example
+
+Which step still takes time every week? Pick a topic to open a **public GitHub issue**. Include an approximate monthly volume and the output you need. Use fictional data only. Leave out files, personal details, links, real prices and API keys.
+
+- [Supplier price lists](https://github.com/xiazibang-blip/business-report-recipes/issues/new?title=Supplier%20price%20lists%20example%20request&body=This%20is%20a%20public%20request.%20Use%20fictional%20data%20only.%20Leave%20out%20names%2C%20contact%20details%2C%20links%2C%20files%2C%20prices%20and%20credentials.%0A%0AApproximate%20monthly%20PDFs%20(a%20range%20is%20fine)%3A%0A%0AWhat%20I%20check%20by%20hand%3A%0A%0AExample%20output%20I%20would%20like%20to%20see%3A%0A) for a table you need to compare or export.
+- [Website screenshots](https://github.com/xiazibang-blip/business-report-recipes/issues/new?title=Website%20screenshots%20example%20request&body=This%20is%20a%20public%20request.%20Use%20fictional%20data%20only.%20Leave%20out%20names%2C%20contact%20details%2C%20links%2C%20files%2C%20prices%20and%20credentials.%0A%0AApproximate%20monthly%20screenshots%20(a%20range%20is%20fine)%3A%0A%0AWhat%20I%20check%20by%20hand%3A%0A%0AExample%20output%20I%20would%20like%20to%20see%3A%0A) for a recurring client report.
+
 ## Feedback
 
 A useful issue includes a fictional input, expected output, browser and actual result. Leave out customer records, real pricing, screenshots of private sites and credentials.
