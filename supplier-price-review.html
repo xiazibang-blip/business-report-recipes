@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Paste two price lists from Excel to see monthly changes by SKU, new items and missing quotes. Export a CSV or start with a PDF price list.">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://tablify.tech/static/supplier-price-review.html">
+<title>Compare supplier price lists by SKU | Tablify</title>
+<style>
+:root{--ink:#102e27;--text:#49605d;--brand:#08735b;--bg:#f4f7f2;--light:#deeee7;--pop:#c7f997;--rule:#dce3e6;background:var(--bg);color:var(--ink);font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+*{box-sizing:border-box}body,h1,h2,p{margin:0}main{max-width:1020px;margin:auto;padding:24px 30px 54px}
+nav,.bar,footer{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}nav{padding-bottom:21px;border-bottom:1px solid var(--rule)}
+a{color:var(--brand);text-underline-offset:3px}.logo{display:flex;align-items:center;gap:10px;font-weight:780;letter-spacing:-.7px;color:var(--ink);font-size:21px;text-decoration:none}
+svg{color:var(--brand)}.action,button{font:inherit;font-size:14px;font-weight:650;display:inline-block;cursor:pointer;border-radius:9px;color:#fff;background:var(--brand);padding:11px 17px;text-decoration:none;border:0}
+.action:hover,button:hover{filter:brightness(.92)}button.secondary{background:var(--light);color:var(--brand)}
+:focus-visible{outline:3px solid #e39115;outline-offset:3px}
+header{margin:35px 0 24px}.label{display:block;font-size:12px;color:var(--brand);font-weight:750;letter-spacing:1.45px;text-transform:uppercase;margin:0 0 9px}
+h1{font-size:clamp(31px,4.6vw,48px);line-height:1.07;letter-spacing:-.045em;max-width:880px;text-wrap:balance}
+h2{font-size:21px;line-height:1.25;letter-spacing:-.5px}p{color:var(--text);margin-top:10px;max-width:80ch}header p{font-size:17px}
+.panel{background:white;border:1px solid var(--rule);border-radius:18px;padding:24px;margin:18px 0}
+.pair,.fields,.stats{display:grid;gap:18px;grid-template-columns:repeat(2,minmax(0,1fr))}
+label{display:block;color:var(--ink);font-weight:650;font-size:15px}
+small{display:block;font-size:13px;line-height:1.5;color:var(--text);font-weight:450;margin:5px 0 9px}
+textarea,input,select{font:inherit;color:var(--ink);border:1px solid #bdcbcf;border-radius:8px;padding:10px;background:white;max-width:100%}
+textarea{width:100%;font:14px/1.65 ui-monospace,monospace;tab-size:11;resize:vertical;white-space:pre;overflow:auto}
+.fields{grid-template-columns:repeat(4,minmax(0,1fr))}.fields input{display:block;width:100%;font-weight:600;font-size:23px;margin-top:9px}
+.bar{margin-top:14px}.controls{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.hint{font-size:14px}
+.stats{background:var(--ink);border-radius:15px;color:#fff;grid-template-columns:repeat(3,minmax(0,1fr));padding:22px 25px;gap:24px}
+.stats span{font-size:14px;color:#e1eae9}.stats strong{font-size:clamp(22px,3vw,32px);line-height:1.3;font-variant-numeric:tabular-nums;display:block;overflow-wrap:anywhere;margin-top:5px}
+.stats div:first-child strong{color:var(--pop)}
+[hidden]{display:none!important}.error{color:#aa350b;font-weight:600}.tablebox,pre{max-width:100%;overflow:auto}table{width:100%;border-collapse:collapse;text-align:right;margin-top:10px;font-size:14px;font-variant-numeric:tabular-nums}
+th,td{padding:11px 9px;border-bottom:1px solid var(--rule);white-space:nowrap}th:first-child,td:first-child{text-align:left}th{font-size:12px;color:var(--text);text-transform:uppercase}
+pre{background:var(--ink);color:#f4faff;line-height:1.65;border-radius:10px;padding:17px;font-size:14px}code{overflow-wrap:anywhere}.call{margin-top:14px;display:inline-block;font-weight:650}
+footer{margin-top:28px;color:var(--text);font-size:13px}
+@media(max-width:710px){main{padding:17px 15px 35px}header{margin:24px 0 18px}.panel{padding:17px}.pair,.stats{grid-template-columns:1fr;gap:14px}.stats{padding:19px}.stats div{display:flex;align-items:center;justify-content:space-between;gap:8px}.stats strong{margin:0;text-align:right}.fields{grid-template-columns:1fr 1fr}.logo{font-size:18px}.action{padding:10px 11px;font-size:13px}textarea{font-size:13px;tab-size:8}.tablebox{padding-bottom:4px}header p{font-size:16px}}
+@media(max-width:520px){.controls{gap:6px}.controls button{font-size:13px;padding:10px}.stats strong{min-width:0}
+thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+tbody,tr{display:grid}tr{grid-template-columns:1fr 1fr;padding:9px 0;border-bottom:1px solid var(--rule)}
+td{white-space:normal;overflow-wrap:anywhere;min-width:0;border:0;text-align:left;padding:4px}
+td:before{display:block;content:attr(data-name);color:var(--text);font-size:12px}td:last-child,td:first-child{font-weight:700}}
+</style>
+</head>
+<body>
+<main>
+<nav><a class="logo" href="https://tablify.tech/"><svg aria-hidden="true" width="28" height="28" viewBox="0 0 28 28"><rect width="28" height="28" rx="7" fill="currentColor"/><path d="M0 10H28 M10 0V28" fill="none" stroke="white" stroke-width="2"/></svg>Tablify</a><a class="action" href="https://tablify.tech/">Convert a PDF ↗</a></nav>
+<header><span class="label">Purchasing / Price list comparison</span><h1>What will your new supplier prices cost?</h1><p>Compare two quotes by SKU, using your usual monthly quantities. The example below uses fictional products. Replace it with rows from Excel.</p></header>
+<form id="calc" class="panel">
+<div class="pair">
+<label>Previous prices<small>SKU · Unit price · Monthly units</small><textarea id="previous" spellcheck="false" rows="5" maxlength="160000" required></textarea></label>
+<label>New quote<small>SKU · Unit price</small><textarea id="latest" spellcheck="false" rows="5" maxlength="160000" required></textarea></label>
+</div>
+<div class="bar"><div class="controls"><button>Compare prices</button><button type="button" id="reset" class="secondary">Load example</button><button type="button" id="clear" class="secondary">Clear</button></div>
+<label>Currency <select id="currency"><option>USD</option><option>EUR</option><option>GBP</option><option>CNY</option><option>CAD</option><option>AUD</option></select></label></div>
+<p class="hint">Paste up to 1,000 rows per list without headers. Use tabs or commas between fields, a decimal point and no currency symbols. The calculator processes pasted data in this browser.</p>
+<div id="error" role="alert" class="error"></div>
+</form>
+<section id="report" aria-live="polite">
+<div class="stats"><div><span>Net monthly change</span><strong id="net"></strong></div><div><span>Extra spend</span><strong id="up"></strong></div><div><span>Savings</span><strong id="down"></strong></div></div>
+<div class="panel"><div class="bar" style="margin:0"><h2>Cost by item</h2><button class="secondary" id="export">Download CSV</button></div>
+<p class="hint" id="summary"></p>
+<div class="tablebox" tabindex="0"><table><thead><tr><th>SKU</th><th>Status</th><th>Old price</th><th>New price</th><th>Units</th><th>Monthly change</th></tr></thead><tbody id="rows"></tbody></table></div>
+<p id="insight"></p></div></section>
+<section class="panel"><h2>Did your supplier send a PDF?</h2>
+<p>Open Tablify and export a text-based PDF table to Excel or CSV. Put the item code and price side by side, add your usual monthly quantity to the old list, then paste the rows above. Check leading zeros and pack sizes against the original. Scanned pages need OCR first.</p>
+<a class="call" href="https://tablify.tech/">Convert a PDF price list to Excel →</a>
+<p class="hint">Three free conversions per tool. For repeated work, the monthly subscription is US$5. Review the renewal terms before paying. Only upload files you are authorized to share.</p></section>
+<h2>How to read the result</h2><p>Each matched line uses (new price − previous price) × previous monthly units. In the example, A-101 rises by 1.50 on 240 units. That adds 360 per month. Other price changes bring the total increase to 270.</p>
+<p>Match identical item codes, including case. New and missing codes stay out of the total. Use one currency and the same tax, freight and unit basis across both lists. Changing the currency label does not convert amounts. Check item codes in the exported CSV as text.</p>
+<footer><span>Tablify · Free planning tool</span><a href="https://tablify.tech/">tablify.tech ↗</a></footer>
+</main>
+<script>
+"use strict";
+const byId = id => document.getElementById(id);
+const previous = byId("previous");
+const latest = byId("latest");
+const currency = byId("currency");
+let lines = [];
+const cash = cents => (cents / 100).toFixed(2);
+const display = cents => cents == null ? "—" : cash(cents);
+function parseList(text, old) {
+  const data = new Map();
+  const rows = text.trim().split(/\r?\n/);
+  if (rows.length > 1000 || text.length > 160000) throw new Error("Use at most 1,000 rows per list.");
+  rows.forEach((row, i) => {
+    if (!row.trim()) return;
+    const fields = row.split(row.includes("\t") ? "\t" : ",").map(v => v.trim());
+    const [code, price, units] = fields;
+    const where = (old ? "Previous prices, " : "New quote, ") + "row " + (i + 1) + ". ";
+    if (fields.length !== (old ? 3 : 2) || !/^[\p{L}\p{N}][\p{L}\p{N} ._\/-]{0,63}$/u.test(code))
+      throw new Error(where + "Check the columns and item code. Start each code with a letter or digit.");
+    if (data.has(code)) throw new Error(where + "Duplicate SKU " + code + ". Use one row per item.");
+    if (!/^\d{1,7}(\.\d{1,2})?$/.test(price)) throw new Error(where + "Enter a price with at most seven whole digits and two decimals.");
+    if (old && !/^\d{1,6}$/.test(units)) throw new Error(where + "Use a whole quantity from 0 to 999999.");
+    const [whole, fraction = ""] = price.split(".");
+    data.set(code, {price: Number(whole) * 100 + Number(fraction.padEnd(2, "0")), units: Number(units || 0)});
+  });
+  if (!data.size) throw new Error("Add at least one item to each list.");
+  return data;
+}
+function clearReport() {
+  lines = [];
+  byId("report").hidden = true;
+  byId("rows").replaceChildren();
+  byId("error").textContent = "";
+}
+function calculate() {
+  clearReport();
+  try {
+    const old = parseList(previous.value, true);
+    const next = parseList(latest.value, false);
+    let up = 0, down = 0, matched = 0;
+    for (const code of new Set([...old.keys(), ...next.keys()])) {
+      const a = old.get(code), b = next.get(code);
+      const delta = a && b ? (b.price - a.price) * a.units : null;
+      if (delta !== null) {
+        matched++;
+        up += Math.max(0, delta);
+        down += Math.max(0, -delta);
+        if (up + down >= 1e15) throw new Error("Split this large order into smaller batches.");
+      }
+      const status = !a ? "New" : !b ? "Missing" : b.price > a.price ? "Increase" : b.price < a.price ? "Decrease" : "Same";
+      lines.push([code, status, display(a?.price), display(b?.price), a?.units ?? "—", display(delta)]);
+    }
+    const money = new Intl.NumberFormat("en-US", {style:"currency", currency:currency.value});
+    for (const [key, value] of [["net",up-down],["up",up],["down",down]]) {
+      byId(key).textContent = matched ? money.format(value/100) : "No match";
+    }
+    lines.sort((a,b) => (Number(b[5]) || 0) - (Number(a[5]) || 0));
+    byId("summary").textContent = matched + " matched · " + (next.size - matched) + " new · " + (old.size - matched) + " missing";
+    const frag = document.createDocumentFragment();
+    for (const line of lines) {
+      const tr = document.createElement("tr");
+      for (const [index, val] of line.entries()) {
+        const td = document.createElement("td");
+        td.dataset.name = document.querySelectorAll("thead th")[index].textContent;
+        td.textContent = val;
+        tr.append(td);
+      }
+      frag.append(tr);
+    }
+    byId("rows").append(frag);
+    byId("insight").textContent = !matched ? "Check the item codes. No rows matched." : up ?
+      "Review " + lines[0][0] + " first. It adds " + money.format(Number(lines[0][5])) + " per month." :
+      "No matched item increases your monthly spend.";
+    byId("report").hidden = false;
+  } catch (err) {
+    clearReport();
+    byId("error").textContent = err.message;
+  }
+}
+function example() {
+  previous.value = "A-101\t12.50\t240\nB-202\t36.00\t80\nC-308\t8.00\t500\nD-404\t17.50\t35\nE-506\t20.00\t45";
+  latest.value = "C-308\t8.30\nB-202\t33.00\nA-101\t14.00\nE-506\t20.00\nF-612\t16.00";
+  currency.value = "CNY";
+  calculate();
+}
+byId("export").onclick = () => {
+  if (!lines.length || byId("report").hidden) return;
+  const rows = [["SKU","Status","Old price","New price","Monthly units","Monthly change","Currency"], ...lines.map(row => [...row,currency.value])];
+  const csv = rows.map(row => row.map(v => '"' + (v === "—" ? "" : String(v).replaceAll('"','""')) + '"').join(",")).join("\r\n");
+  const link = document.createElement("a");
+  link.href = URL.createObjectURL(new Blob(["\uFEFF" + csv],{type:"text/csv;charset=utf-8"}));
+  link.download = "monthly-price-review.csv";
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(link.href), 1000);
+};
+byId("calc").onsubmit = ev => { ev.preventDefault(); calculate(); };
+byId("reset").onclick = example;
+byId("clear").onclick = () => { previous.value = ""; latest.value = ""; clearReport(); previous.focus(); };
+previous.oninput = latest.oninput = clearReport;
+currency.onchange = () => { if (lines.length) calculate(); };
+example();
+</script>
+</body>
+</html>

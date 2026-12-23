@@ -1,0 +1,37 @@
+# Business report recipes
+
+Two standalone HTML tools for teams that prepare recurring reports. Both use browser JavaScript and work without a build step, login, API key or package installation. Open either HTML file from a local copy. Calculating a result sends no file data or API requests.
+
+## Compare two supplier prices by SKU
+
+[Open the price comparison](https://tablify.tech/static/supplier-price-review.html) or use [supplier-price-review.html](supplier-price-review.html).
+
+1. Copy the data rows from [the original price list](previous.csv) and [the revised price list](revised.csv) into the matching boxes. Skip the column headings. The initial example is already filled in.
+2. Select CNY for these fictional prices. Review the change for each item and download the CSV.
+3. Check the figures below. A missing quote stays out of the total until you have a new price.
+
+| Check | Expected |
+| --- | ---: |
+| Matched SKUs | 4 |
+| New / missing | 1 / 1 |
+| Increases | 510.00 |
+| Savings | 240.00 |
+| Change in monthly spend | +270.00 |
+
+The calculation uses the previous volume for each item. Keep pack sizes, currencies, taxes and freight terms consistent. Codes are case sensitive. Duplicate codes are rejected. The calculator accepts up to 1,000 rows in each list, two price decimals, and whole quantities. Use plain comma-separated or tab-separated rows without thousands separators or embedded commas. Import the SKU column as text to preserve leading zeros.
+
+For selectable PDF tables, [Tablify](https://tablify.tech/) can produce the initial spreadsheet. Only send a document to an external converter if you have permission. The price comparison itself runs locally.
+
+## Estimate screenshot volume for client websites
+
+[Open the screenshot planner](https://pagesnapshot.com/static/screenshot-planner.html) or use [screenshot-planner.html](screenshot-planner.html).
+
+Set the number of sites, pages per site, viewport widths and monthly runs. A team checking three pages at two widths on 25 sites four times per month needs 600 captures. Changing to five sites gives 120. Test a workload above 10,000 and the planner flags the plan limit.
+
+The planner can also prepare a Bash command. Review it before running. Executing the command calls [PageSnapshot](https://pagesnapshot.com/) and consumes API allowance. Use a fresh directory, supply the key locally as `PAGESNAPSHOT_API_KEY`, and only capture public URLs you have permission to use. Never put a key in a URL, repository or issue. Confirm current plan limits on the provider's website.
+
+## Feedback
+
+A useful issue includes a fictional input, expected output, browser and actual result. Leave out customer records, real pricing, screenshots of private sites and credentials.
+
+These examples are maintained on behalf of Tablify and PageSnapshot.

@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Plan website screenshots for client reports. Estimate monthly API calls from the number of sites, pages, viewports and checks. Generate a curl example.">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://pagesnapshot.com/static/screenshot-planner.html">
+<title>Website screenshot API cost calculator | PageSnapshot</title>
+<style>
+:root{--ink:#152943;--text:#4a5c78;--brand:#284ddb;--bg:#f2f5fc;--light:#e1eaff;--pop:#9bdeff;--rule:#dce3e6;background:var(--bg);color:var(--ink);font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+*{box-sizing:border-box}body,h1,h2,p{margin:0}main{max-width:1020px;margin:auto;padding:24px 30px 54px}
+nav,.bar,footer{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}nav{padding-bottom:21px;border-bottom:1px solid var(--rule)}
+a{color:var(--brand);text-underline-offset:3px}.logo{display:flex;align-items:center;gap:10px;font-weight:780;letter-spacing:-.7px;color:var(--ink);font-size:21px;text-decoration:none}
+svg{color:var(--brand)}.action,button{font:inherit;font-size:14px;font-weight:650;display:inline-block;cursor:pointer;border-radius:9px;color:#fff;background:var(--brand);padding:11px 17px;text-decoration:none;border:0}
+.action:hover,button:hover{filter:brightness(.92)}button.secondary{background:var(--light);color:var(--brand)}
+:focus-visible{outline:3px solid #e39115;outline-offset:3px}
+header{margin:35px 0 24px}.label{display:block;font-size:12px;color:var(--brand);font-weight:750;letter-spacing:1.45px;text-transform:uppercase;margin:0 0 9px}
+h1{font-size:clamp(31px,4.6vw,48px);line-height:1.07;letter-spacing:-.045em;max-width:880px;text-wrap:balance}
+h2{font-size:21px;line-height:1.25;letter-spacing:-.5px}p{color:var(--text);margin-top:10px;max-width:80ch}header p{font-size:17px}
+.panel{background:white;border:1px solid var(--rule);border-radius:18px;padding:24px;margin:18px 0}
+.pair,.fields,.stats{display:grid;gap:18px;grid-template-columns:repeat(2,minmax(0,1fr))}
+label{display:block;color:var(--ink);font-weight:650;font-size:15px}
+small{display:block;font-size:13px;line-height:1.5;color:var(--text);font-weight:450;margin:5px 0 9px}
+textarea,input,select{font:inherit;color:var(--ink);border:1px solid #bdcbcf;border-radius:8px;padding:10px;background:white;max-width:100%}
+textarea{width:100%;font:14px/1.65 ui-monospace,monospace;tab-size:11;resize:vertical;white-space:pre;overflow:auto}
+.fields{grid-template-columns:repeat(4,minmax(0,1fr))}.fields input{display:block;width:100%;font-weight:600;font-size:23px;margin-top:9px}
+.bar{margin-top:14px}.controls{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.hint{font-size:14px}
+.stats{background:var(--ink);border-radius:15px;color:#fff;grid-template-columns:repeat(3,minmax(0,1fr));padding:22px 25px;gap:24px}
+.stats span{font-size:14px;color:#e1eae9}.stats strong{font-size:clamp(22px,3vw,32px);line-height:1.3;font-variant-numeric:tabular-nums;display:block;overflow-wrap:anywhere;margin-top:5px}
+.stats div:first-child strong{color:var(--pop)}
+[hidden]{display:none!important}.error{color:#aa350b;font-weight:600}.tablebox,pre{max-width:100%;overflow:auto}table{width:100%;border-collapse:collapse;text-align:right;margin-top:10px;font-size:14px;font-variant-numeric:tabular-nums}
+th,td{padding:11px 9px;border-bottom:1px solid var(--rule);white-space:nowrap}th:first-child,td:first-child{text-align:left}th{font-size:12px;color:var(--text);text-transform:uppercase}
+pre{background:var(--ink);color:#f4faff;line-height:1.65;border-radius:10px;padding:17px;font-size:14px}code{overflow-wrap:anywhere}.call{margin-top:14px;display:inline-block;font-weight:650}
+footer{margin-top:28px;color:var(--text);font-size:13px}
+@media(max-width:710px){main{padding:17px 15px 35px}header{margin:24px 0 18px}.panel{padding:17px}.pair,.stats{grid-template-columns:1fr;gap:14px}.stats{padding:19px}.stats div{display:flex;align-items:center;justify-content:space-between;gap:8px}.stats strong{margin:0;text-align:right}.fields{grid-template-columns:1fr 1fr}.logo{font-size:18px}.action{padding:10px 11px;font-size:13px}textarea{font-size:13px;tab-size:8}.tablebox{padding-bottom:4px}header p{font-size:16px}}
+</style>
+</head>
+<body>
+<main>
+<nav><a class="logo" href="https://pagesnapshot.com/"><svg aria-hidden="true" width="28" height="28" viewBox="0 0 28 28"><rect width="28" height="28" rx="7" fill="currentColor"/><path d="M6 13V7H12 M16 7H22V13 M22 16V21H16 M12 21H6V16" fill="none" stroke="white" stroke-width="2"/></svg>PageSnapshot</a><a class="action" href="https://pagesnapshot.com/">Get a free API key ↗</a></nav>
+<header><span class="label">Agency tools / Monthly usage</span><h1>How many screenshots will your reports need?</h1><p>Plan desktop and mobile checks across client websites. Start with a sample workload or enter your own numbers. No API calls are made here.</p></header>
+<section class="panel">
+<div class="fields">
+<label>Client sites<input id="sites" type="number" min="1" max="10000" value="25" required></label>
+<label>Pages per site<input id="pages" type="number" min="1" max="1000" value="3" required></label>
+<label>Widths per page<input id="widths" type="number" min="1" max="10" value="2" required></label>
+<label>Runs per month<input id="runs" type="number" min="1" max="1000" value="4" required></label>
+</div>
+<div class="bar"><div class="controls"><button id="small" class="secondary">5 sites</button><button id="agency" class="secondary">25 sites</button><button id="daily" class="secondary">Daily checks</button></div><small>One image per page, width and run.</small></div>
+<div id="error" role="alert" class="error"></div>
+</section>
+<section id="report" aria-live="polite">
+<div class="stats"><div><span>Captures / month</span><strong id="total"></strong></div><div><span>Plan fit</span><strong id="fit"></strong></div><div><span>Monthly price</span><strong id="cost"></strong></div></div>
+<div class="panel"><h2 id="next"></h2><p id="why"></p>
+<a class="call" href="https://pagesnapshot.com/">Get a free API key and test one page →</a>
+<p class="hint">The free plan includes 500 requests per month. The US$9 monthly subscription includes 10,000. Both screenshots and metadata requests count. Allow extra room for retries and months with a fifth weekly check.</p></div></section>
+<section class="panel">
+<h2>Try a desktop and mobile capture</h2>
+<p>Set <code>PAGESNAPSHOT_API_KEY</code> in your local shell using a saved key. Copy this Bash example and run it in a new folder. Each successful request uses one call. The planner never asks for your key.</p>
+<div class="bar"><label>Example <select id="preset"><option value="both">Desktop and mobile</option><option value="desktop">Desktop only</option><option value="mobile">Mobile only</option></select></label><button id="copy">Copy command</button></div>
+<pre tabindex="0"><code id="command"></code></pre><small id="status" role="status"></small>
+<p>Use a public URL you have permission to capture. Keep account pages, private links and signed URLs out of your reports. A narrow viewport shows the responsive layout. It does not emulate a specific phone.</p></section>
+<h2>What belongs in a client report?</h2>
+<p>Keep the same URLs, viewport sizes and page settings across runs. For each important change, show the earlier and current image side by side. Add one sentence about the impact, who will fix it and what you checked after the fix. A screenshot cannot confirm whether a form submitted or a payment cleared.</p>
+<footer><span>PageSnapshot · Free planning tool</span><a href="https://pagesnapshot.com/">pagesnapshot.com ↗</a></footer>
+</main>
+<script>
+"use strict";
+const byId = id => document.getElementById(id);
+const fields = ["sites","pages","widths","runs"].map(byId);
+const format = value => value.toLocaleString("en-US");
+function refresh() {
+  const valid = fields.every(input => input.validity.valid && Number.isSafeInteger(input.valueAsNumber));
+  byId("report").hidden = !valid;
+  byId("error").textContent = valid ? "" : "Enter whole numbers within the limits for each field.";
+  if (!valid) return;
+  const values = fields.map(field => field.valueAsNumber);
+  const count = values.reduce((n, item) => n * item, 1);
+  const cap = count <= 500 ? 500 : count <= 10000 ? 10000 : 0;
+  byId("total").textContent = format(count);
+  byId("fit").textContent = !cap ? "Over limit" : cap === 500 ? "Free" : "Pro";
+  byId("cost").textContent = !cap ? "No match" : cap === 500 ? "$0" : "$9 USD";
+  byId("next").textContent = cap === 500 ? "The free allowance covers this schedule." :
+    cap ? "This schedule exceeds the free allowance." : "This exceeds the listed monthly plans.";
+  const spare = cap - count;
+  const hint = cap ? format(spare) + " calls remain for other work on this plan." :
+    "Reduce the number of pages, viewport widths or runs before choosing a plan.";
+  byId("why").textContent = values.map(format).join(" × ") + " = " + format(count) + " calls. " + hint;
+}
+for (const field of fields) field.oninput = refresh;
+for (const [name, values] of Object.entries({small:[5,3,2,4],agency:[25,3,2,4],daily:[25,3,2,30]})) {
+  byId(name).onclick = () => {
+    fields.forEach((field, i) => { field.value = values[i]; });
+    refresh();
+  };
+}
+function command() {
+  const mode = byId("preset").value;
+  const sizes = mode === "both" ? [1280,390] : mode === "desktop" ? [1280] : [390];
+  const lines = ["(", "set -euo pipefail"];
+  for (const width of sizes) {
+    lines.push('test ! -e shot-' + width + '.png || { echo "Output already exists" >&2; exit 1; }');
+    lines.push("curl --fail --silent --show-error --get 'https://pagesnapshot.com/shot' " + "\\",
+      "  --data-urlencode 'url=https://example.com' " + "\\",
+      "  --data-urlencode 'width=" + width + "' " + "\\",
+      '  --header "X-API-Key: ${PAGESNAPSHOT_API_KEY:?Set your key first}" ' + "\\",
+      "  --output shot-" + width + ".png");
+  }
+  lines.push(")");
+  byId("command").textContent = lines.join("\n");
+  byId("status").textContent = "";
+}
+byId("preset").onchange = command;
+byId("copy").onclick = async () => {
+  try {
+    await navigator.clipboard.writeText(byId("command").textContent);
+    byId("status").textContent = "Command copied. Review it before running.";
+  } catch {
+    byId("status").textContent = "Select and copy the command above.";
+  }
+};
+refresh();
+command();
+</script>
+</body>
+</html>
