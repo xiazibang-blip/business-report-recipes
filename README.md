@@ -1,6 +1,13 @@
 # Business report recipes
 
-Two standalone HTML tools for teams that prepare recurring reports. Both use browser JavaScript and work without a build step, login, API key or package installation. Open either HTML file from a local copy. Calculating a result sends no file data or API requests.
+Two worked examples for recurring client reports. Both include a way to check the result with your own data on your computer.
+
+| Task | Start here | Check the result |
+| --- | --- | --- |
+| Compare two supplier PDFs | [Ten-row walkthrough](supplier-quotes/README.md) · [中文教程](supplier-quotes/zh.md) | Nine matches, two exceptions, 270 CNY more per month |
+| Show a client what changed on a website | [Two screenshots to one HTML report](release-check/README.md) | Download the example or create a report from your own PNGs |
+
+The two browser tools below also run locally. Open either HTML file from a local copy. Calculating a result sends no file data or API requests.
 
 ## Compare two supplier prices by SKU
 
