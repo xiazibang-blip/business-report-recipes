@@ -1,9 +1,11 @@
 # Business report recipes
 
-Three worked examples for recurring client reports. Download the statement example and open it in a browser to filter the fictional records. The price and screenshot tools also work with your own data on your computer.
+Five worked examples for recurring client reports. Download the statement example and open it in a browser to filter the fictional records. The price and screenshot tools also work with your own data on your computer.
 
 | Task | Start here | Check the result |
 | --- | --- | --- |
+| Check a catalog for duplicate and invalid barcodes | [Download the offline SKU and GTIN checker](https://github.com/xiazibang-blip/business-report-recipes/raw/refs/heads/main/catalog-check.html) · [View source](catalog-check.html) | Paste two columns from Excel. Seven of eight example rows need review. |
+| Detect a partial CSV import | [Python walkthrough](batch-gate/README.md) | Distinguish rejected rows from an incomplete write in three test runs |
 | Compare two supplier PDFs | [Ten-row walkthrough](supplier-quotes/README.md) · [中文教程](supplier-quotes/zh.md) | Nine matches, two exceptions, 270 CNY more per month |
 | Review a supplier statement | [Download the example](https://github.com/xiazibang-blip/business-report-recipes/raw/refs/heads/main/supplier-statement.html) · [View source](supplier-statement.html) | Four exceptions, a $45 net difference and two offsetting $80 discrepancies |
 | Show a client what changed on a website | [Two screenshots to one HTML report](release-check/README.md) | Download the example or create a report from your own PNGs |

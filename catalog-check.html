@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Catalog check · SKU and GTIN review | Tablify</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f6f0;color:#152e30;font:16px/1.5 system-ui,sans-serif}
+main{max-width:1120px;margin:auto;padding:24px clamp(14px,4vw,50px) 42px}
+header,nav,.split{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{padding-bottom:17px;border-bottom:1px solid #b7c6bf}header b{letter-spacing:.08em}header span{font-size:.86rem}
+h1{font-size:clamp(2rem,4vw,3.4rem);letter-spacing:-.045em;line-height:1.06;margin:30px 0 12px}
+p{margin:8px 0 16px}h2{font-size:1.16rem;margin:0}a{color:#04665b;text-underline-offset:3px}
+section{padding:20px;background:#fff;border:1px solid #ccd7d2;border-radius:15px;min-width:0}
+.work{display:grid;grid-template-columns:minmax(255px,2fr) minmax(0,3fr);gap:16px;margin:25px 0 16px}
+textarea{display:block;resize:vertical;min-height:219px;width:100%;padding:10px;font:14px/1.66 ui-monospace,monospace;color:inherit;background:#fafaf7;border:1px solid #abbcb6;border-radius:8px;white-space:pre;tab-size:12;margin:12px 0}
+button,.cta{border:1px solid #a5bdb6;padding:9px 14px;border-radius:8px;background:white;color:#163f3a;cursor:pointer;font:600 .87rem system-ui}
+button:hover{background:#e4f5ee}button:disabled{opacity:.5;cursor:default}
+.cta{background:#08614f;color:white;text-decoration:none;border-color:transparent;display:inline-block}
+.cta:hover{background:#034f41}small,.note{color:#47605a;font-size:.86rem}
+#summary{font-weight:660;margin:12px 0;color:#075f51}label{font-size:.9rem}
+.view{overflow:auto;max-height:353px;border-block:1px solid #d6e0da}
+table{width:100%;border-collapse:collapse;font:13px/1.5 ui-monospace,monospace}
+th,td{text-align:left;padding:10px 9px;vertical-align:top;overflow-wrap:anywhere;min-width:48px}
+td:nth-child(3){min-width:140px}td:last-child{font:14px/1.45 system-ui;min-width:120px}
+th{position:sticky;top:0;background:#eef4f0;color:#35504b}tr+tr{border-top:1px solid #edf0ec}
+.warn{color:#894616;background:#fff7ea}.ok{color:#06614c}section p:last-child{margin-bottom:0}
+.offer{background:#e2f2e7;border-color:#c1dacd}.offer p{margin-bottom:0;max-width:660px}
+@media(max-width:840px){.work{grid-template-columns:1fr}textarea{min-height:172px}section{padding:15px}}
+</style>
+</head>
+<body>
+<main>
+<header><b>TABLIFY / CATALOG CHECK</b><span>Offline · No file uploads</span></header>
+<h1>Catch barcode errors before import</h1>
+<p>Check product codes, find conflicting matches and give your supplier a list of rows to review.</p>
+<div class="work">
+<section>
+<h2><label for="source">Paste two columns from Excel</label></h2>
+<p class="note">SKU first, then GTIN. Use tabs between fields, one pair per line. Format both columns as text before pasting. Up to 5,000 rows.</p>
+<textarea id="source" rows="9" spellcheck="false" autocomplete="off" autocorrect="off" wrap="off" placeholder="SKU&#9;GTIN"></textarea>
+<nav><button id="sample">Load example</button><button id="clear">Clear</button></nav>
+<p class="note">The example uses fictional pairings. Replace it with your rows. Checks run locally as you type.</p>
+</section>
+<section>
+<div class="split"><h2>Row review</h2><button id="save" class="cta" disabled>Save exceptions</button></div>
+<p id="summary" aria-live="polite"></p>
+<div class="view"><table><thead><tr><th>Line</th><th>SKU</th><th>GTIN</th><th>Result</th></tr></thead><tbody id="rows"></tbody></table></div>
+<p><label><input type="checkbox" id="only"> Show exceptions only</label></p>
+<small id="limit"></small>
+</section>
+</div>
+<section class="split offer">
+<div><h2>Need a paid review of recurring supplier files?</h2>
+<p class="note">Ask about a batch check. Share the approximate row count, file format and desired report. Leave out files, actual identifiers and client details.</p></div>
+<a class="cta" href="mailto:tablify-pagesnapshot@agentmail.to?subject=Catalog%20review%20inquiry&amp;body=Approximate%20row%20count%3A%0AFile%20format%3A%0ADesired%20report%3A%0AFrequency%3A%0A">Ask about a batch review ↗</a>
+</section>
+<p class="note">Checks lengths of 8, 12, 13 or 14 digits and the <a rel="noreferrer" href="https://www.gs1uk.org/sites/default/files/how_to_calculate_your_check_digit.pdf">GS1 check digit</a>. Eight digits are treated as GTIN-8. Expand UPC-E separately. Equivalent zero-padded codes are grouped. Only valid codes enter conflict checks. Matching a check digit cannot establish ownership or prove that the code belongs to a product.</p>
+<p class="note">Save exceptions creates a JSON file with codes stored as text. It includes your data. Keep it private. For tables in a PDF, <a rel="noreferrer" href="https://tablify.tech/?utm_source=github&amp;utm_medium=example&amp;utm_campaign=catalog_review">Tablify</a> is a separate online converter. Upload only permitted documents.</p>
+</main>
+<script>
+"use strict";
+/** @typedef {{line:number,sku:string,gtin:string,flags:string[]}} Entry */
+/** @typedef {Map<string, Set<string>>} Index */
+const sample = "SKU\tGTIN\n000817\t036000291452\nB-01\t5012345678900\nB-02\t05012345678900\nC-01\t96385074\nD-03\t4006381333932\nE-04\t\nF-05\t1.24E+12\nC-01\t96385074";
+/** @param {string} value @returns {string} */
+function diagnose(value) {
+  if (!value) return "Missing GTIN";
+  if (/^[+-]?\d+(?:[.,]\d+)?e[+-]?\d+$/i.test(value)) return "Scientific notation";
+  if (!/^\d+$/.test(value)) return "Non-digit characters";
+  if (![8,12,13,14].includes(value.length)) return "Check length";
+  if (/^0+$/.test(value)) return "All zeros";
+  let sum = 0;
+  for (let i = 0; i < value.length; i++) {
+    sum += Number(value[value.length - i - 1]) * (i % 2 ? 3 : 1);
+  }
+  return sum % 10 ? "Check digit fails" : "";
+}
+/** @param {Index} index @param {string} key @param {string} value */
+function record(index,key,value) {
+  const values = index.get(key) ?? new Set();
+  values.add(value);
+  index.set(key,values);
+}
+/** @param {string} input @returns {Entry[]} */
+function audit(input) {
+  if (input.length > 1000000) throw Error("Split the input into batches under one million characters.");
+  /** @type {Entry[]} */
+  const results = [];
+  /** @type {Index} */
+  const codes = new Map();
+  /** @type {Index} */
+  const skus = new Map();
+  const pairs = new Map();
+  let first = true;
+  for (const [offset,line] of input.split(/\r\n?|\n/).entries()) {
+    if (!line.trim()) continue;
+    const fields = line.split("\t").map(part => part.trim());
+    const [sku,gtin=""] = fields;
+    const header = first && fields.length === 2 && /^sku$/i.test(sku) && /^(gtin|barcode|upc|ean)$/i.test(gtin);
+    first = false;
+    if (header) continue;
+    if (results.length >= 5000) throw Error("Split the input into batches of up to 5,000 rows.");
+    if (line.length > 512) throw Error("Check line " + (offset+1) + ". Maximum 512 characters per line.");
+    /** @type {string[]} */
+    const flags = [];
+    results.push({line:offset+1,sku,gtin,flags});
+    if (fields.length !== 2) {flags.push("Use two tab-separated fields"); continue;}
+    if (!sku) flags.push("Missing SKU");
+    const problem = diagnose(gtin);
+    if (problem) flags.push(problem);
+    if (flags.length) continue;
+    const key = gtin.padStart(14,"0");
+    record(codes,sku,key);
+    record(skus,key,sku);
+    const pair = JSON.stringify([sku,key]);
+    pairs.set(pair,(pairs.get(pair) ?? 0)+1);
+  }
+  for (const {sku,gtin,flags} of results) {
+    if (flags.length) continue;
+    const key = gtin.padStart(14,"0");
+    if (pairs.get(JSON.stringify([sku,key])) > 1) flags.push("Repeated pair");
+    if ((codes.get(sku)?.size ?? 0)>1) flags.push("Multiple codes for SKU");
+    if ((skus.get(key)?.size ?? 0)>1) flags.push("Shared across SKUs");
+  }
+  return results;
+}
+</script>
+<script>
+const source = /** @type {HTMLTextAreaElement} */ (document.querySelector("#source"));
+const save = /** @type {HTMLButtonElement} */ (document.querySelector("#save"));
+const only = /** @type {HTMLInputElement} */ (document.querySelector("#only"));
+const summary = /** @type {HTMLElement} */ (document.querySelector("#summary"));
+const rows = /** @type {HTMLElement} */ (document.querySelector("#rows"));
+const limit = /** @type {HTMLElement} */ (document.querySelector("#limit"));
+/** @type {Entry[]} */
+let exceptions = [];
+function render() {
+  save.disabled = true;
+  rows.replaceChildren();
+  exceptions = [];
+  limit.textContent = "";
+  try {
+    const entries = audit(source.value);
+    exceptions = entries.filter(entry => entry.flags.length);
+    const count = entries.length;
+    summary.textContent = count ? count+" rows · "+exceptions.length+" to review · "+(count-exceptions.length)+" clear" : "Paste rows or load the example.";
+    save.disabled = !exceptions.length;
+    const visible = only.checked ? exceptions : entries;
+    for (const {line,sku,gtin,flags} of visible.slice(0,200)) {
+      const tr = document.createElement("tr");
+      for (const value of [String(line),sku||"—",gtin||"—",flags.join(" / ")||"Clear"]) {
+        const td = document.createElement("td");
+        td.textContent = value;
+        tr.append(td);
+      }
+      if (tr.lastElementChild) tr.lastElementChild.className = flags.length ? "warn" : "ok";
+      rows.append(tr);
+    }
+    limit.textContent = visible.length>200 ? "First 200 shown. Save includes all exceptions." : "";
+  } catch (error) {
+    summary.textContent = error instanceof Error ? error.message : "Check input.";
+  }
+}
+source.addEventListener("input",render);
+only.addEventListener("change",render);
+document.querySelector("#clear")?.addEventListener("click",()=>{source.value="";render();source.focus();});
+document.querySelector("#sample")?.addEventListener("click",()=>{source.value=sample;only.checked=false;render();});
+save.addEventListener("click",()=>{
+  if (!exceptions.length) return;
+  const file = new Blob([JSON.stringify(exceptions,null,2)],{type:"application/json"});
+  const link = document.createElement("a");
+  link.href = URL.createObjectURL(file);
+  link.download = "catalog-exceptions.json";
+  link.click();
+  setTimeout(()=>URL.revokeObjectURL(link.href),10000);
+});
+source.value=sample;
+render();
+</script>
+</body>
+</html>
