@@ -1,9 +1,12 @@
 # Business report recipes
 
-Five worked examples for recurring client reports. Download the statement example and open it in a browser to filter the fictional records. The price and screenshot tools also work with your own data on your computer.
+Six worked examples for recurring client reports. [Download any of the four offline tools](https://github.com/xiazibang-blip/business-report-recipes/releases/tag/v0.1.0) from **Assets** and open the HTML file in a browser. Each includes fictional data.
+
+**Need a recurring report?** Ask privately about paid help with [supplier files](mailto:tablify-pagesnapshot@agentmail.to?subject=Recurring%20supplier%20report&body=Files%20per%20month%20and%20approximate%20row%20count%0A%0AInput%20format%0A%0ADesired%20report%20or%20checks%0A%0ANo%20attachments%2C%20customer%20records%2C%20personal%20details%20or%20credentials%2C%20please.) or [website screenshots](mailto:tablify-pagesnapshot@agentmail.to?subject=Recurring%20screenshot%20report&body=Approximate%20page%20count%20and%20screen%20widths%0A%0ARuns%20per%20month%0A%0AWhat%20a%20client%20needs%20to%20see%20in%20the%20report%0A%0ANo%20attachments%2C%20customer%20records%2C%20personal%20details%20or%20credentials%2C%20please.). Describe the volume, frequency and output you need. Please leave out files, customer details and keys.
 
 | Task | Start here | Check the result |
 | --- | --- | --- |
+| Prepare a distributor stock list from a PDF | [Eight columns and a copyable CSV](stocklist/README.md) | Five offers, two for review and three on hold |
 | Check a catalog for duplicate and invalid barcodes | [Download the offline SKU and GTIN checker](https://github.com/xiazibang-blip/business-report-recipes/raw/refs/heads/main/catalog-check.html) · [View source](catalog-check.html) | Paste two columns from Excel. Seven of eight example rows need review. |
 | Detect a partial CSV import | [Python walkthrough](batch-gate/README.md) | Distinguish rejected rows from an incomplete write in three test runs |
 | Compare two supplier PDFs | [Ten-row walkthrough](supplier-quotes/README.md) · [中文教程](supplier-quotes/zh.md) | Nine matches, two exceptions, 270 CNY more per month |
