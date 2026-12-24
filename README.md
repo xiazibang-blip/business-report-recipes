@@ -1,10 +1,11 @@
 # Business report recipes
 
-Two worked examples for recurring client reports. Both include a way to check the result with your own data on your computer.
+Three worked examples for recurring client reports. Download the statement example and open it in a browser to filter the fictional records. The price and screenshot tools also work with your own data on your computer.
 
 | Task | Start here | Check the result |
 | --- | --- | --- |
 | Compare two supplier PDFs | [Ten-row walkthrough](supplier-quotes/README.md) · [中文教程](supplier-quotes/zh.md) | Nine matches, two exceptions, 270 CNY more per month |
+| Review a supplier statement | [Download the example](https://github.com/xiazibang-blip/business-report-recipes/raw/refs/heads/main/supplier-statement.html) · [View source](supplier-statement.html) | Four exceptions, a $45 net difference and two offsetting $80 discrepancies |
 | Show a client what changed on a website | [Two screenshots to one HTML report](release-check/README.md) | Download the example or create a report from your own PNGs |
 
 The two browser tools below also run locally. Open either HTML file from a local copy. Calculating a result sends no file data or API requests.

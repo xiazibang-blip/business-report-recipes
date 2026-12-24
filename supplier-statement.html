@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Supplier statement review · Tablify example</title>
+<style>
+*{box-sizing:border-box}
+:root{color:#122e37;background:#f1f5f4;font:16px/1.5 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1060px;margin:auto;padding:30px 28px}
+header,nav,footer,.line{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+header{padding-bottom:17px;border-bottom:1px solid #abc3c0}
+.brand{font-size:21px;font-weight:750;letter-spacing:-.5px}
+.brand b{font-size:14px;background:#146653;color:white;border-radius:5px;padding:5px 8px;margin-right:7px}
+small,header span,p{color:#456269}header span,.tag{text-transform:uppercase;letter-spacing:1.3px;font-size:12px;font-weight:650}
+h1{font-size:clamp(28px,4vw,43px);line-height:1.1;letter-spacing:-1.25px;margin:29px 0 8px}
+p{margin:6px 0 12px;max-width:780px}h2{font-size:20px;line-height:1.3;margin:0}
+.summary{display:grid;grid-template-columns:1fr 1fr 1fr;background:#103943;color:white;border-radius:13px;margin:21px 0 10px;padding:21px 0}
+.summary div{padding:0 24px;border-right:1px solid #42616b}.summary div:last-child{border:none}
+.summary b,.summary span{display:block}.summary b{font-size:clamp(22px,3vw,33px);letter-spacing:-.7px;margin:3px 0}
+.summary span{font-size:14px;color:#d2e0e2}.summary div:last-child b{color:#ffe3a6}
+section{background:white;border:1px solid #ccdcdb;border-radius:12px;margin:24px 0;overflow:hidden}
+nav{padding:19px}button{font:inherit;font-weight:600;font-size:14px;border:1px solid #9fbdb7;border-radius:6px;color:#214740;background:white;padding:7px 12px;cursor:pointer}
+button[aria-pressed=true]{background:#146653;border-color:#146653;color:white}
+button:focus-visible,a:focus-visible{outline:3px solid #d58525;outline-offset:3px}
+.wrap{overflow-x:auto}table{font-size:14px;border-collapse:collapse;width:100%;text-align:left}
+th,td{padding:13px 15px;border-top:1px solid #e1ebea}
+th{background:#f2f7f6;color:#385756;font-weight:600;font-size:13px}
+td:first-child{font-family:ui-monospace,monospace;font-weight:600}
+td:nth-child(n+2):nth-child(-n+4),th:nth-child(n+2):nth-child(-n+4){text-align:right;white-space:nowrap}
+td:last-child{max-width:270px}td:nth-child(5){color:#884300;font-weight:600}.ok td:nth-child(5){color:#146653}
+tfoot{font-weight:650;background:#f0f8f6}
+.info{font-size:14px;padding:16px 19px;border-top:1px solid #dce6e3;color:#385755}
+footer{margin:25px 0 10px;padding-top:18px;border-top:1px solid #afc7c3;font-size:14px}
+a{color:#116450;font-weight:650;text-underline-offset:3px}
+@media(max-width:700px){main{padding:18px 14px}.summary{grid-template-columns:1fr;padding:10px 16px}.summary div{border:none;padding:5px 0;display:flex;align-items:center;justify-content:space-between}header span{font-size:10px}th,td{padding:10px}table{min-width:690px}nav{padding:13px}.info{padding:12px}footer{align-items:start}}
+@media print{main{padding:0}nav div,footer{display:none}.summary,.summary span,.summary div:last-child b{background:white;color:#122e37}.summary div{border:none;padding:4px}th,td{padding:7px}.wrap{overflow:visible}table{min-width:0}tr{break-inside:avoid}}
+</style>
+</head>
+<body>
+<main>
+<header><div class="brand"><b>T</b>Tablify</div><span>Fictional example · One supplier · USD</span></header>
+<h1>Why are the balances $45 apart?</h1>
+<p>Four references need review, even though two of the differences cancel each other out. Compare each invoice and credit note before changing the ledger.</p>
+<div class="summary">
+<div><span>Statement closing balance</span><b id="statement"></b></div>
+<div><span>Ledger closing balance</span><b id="ledger"></b></div>
+<div><span>Statement less ledger</span><b id="gap"></b></div>
+</div>
+<small>Both sides open at $500.00. Positive amounts increase the balance. Credits reduce it.</small>
+<section>
+<nav aria-label="Filter by match status"><h2>Reference check</h2><div class="line"><button id="review" aria-pressed="true">Review only</button><button id="all" aria-pressed="false">All references</button></div></nav>
+<div class="wrap" role="region" tabindex="0" aria-label="Matching examples, scroll horizontally on narrow screens">
+<table><thead><tr><th>Reference</th><th>Statement</th><th>Ledger</th><th>Difference</th><th>Finding</th><th>Next check</th></tr></thead>
+<tbody></tbody></table></div>
+<div class="info" id="note" aria-live="polite"></div>
+</section>
+<h2>What the totals hide</h2>
+<p>The $80 invoice appears on the statement only. Two ledger rows of $80 share one reference. Together these separate issues have zero net impact. Confirm the source documents before treating either as an error.</p>
+<p>Reference numbers stay as text. Repeated references are grouped for totals and always flagged. A dash means there is no entry on that side. No entry is changed automatically.</p>
+<footer><a href="https://tablify.tech/?utm_source=github&amp;utm_medium=sample&amp;utm_campaign=statement_review">Extract a text-based PDF table with Tablify ↗</a>
+<a href="mailto:tablify-pagesnapshot@agentmail.to?subject=Supplier%20statement%20review%20inquiry&amp;body=Approximate%20monthly%20rows%3A%20%0AFile%20format%3A%20%0AOutput%20needed%3A%20%0ATarget%20budget%20and%20timing%20%28optional%29%3A%20%0APlease%20omit%20all%20files%2C%20account%20numbers%20and%20private%20details.">Ask about a recurring report ↗</a></footer>
+<small>For inquiries, send only the monthly row count, file format and desired output. No attachments or private records. This separate worked example runs locally and does not connect to an accounting system.</small>
+<noscript><p>Enable JavaScript to calculate the example and display its rows.</p></noscript>
+</main>
+<script>
+'use strict';
+// Signed integer cents. Each row keeps all entries on both sides of a reference.
+/** @typedef {{ref:string, left:number[], right:number[], check:string}} Entry */
+/** @type {Entry[]} */
+const entries = [
+  {ref:'000817',left:[22500],right:[20000],check:'Compare the invoice lines and tax basis.'},
+  {ref:'000846',left:[8000],right:[],check:'Check the posting date and receipt log.'},
+  {ref:'000882',left:[8000],right:[8000,8000],check:'Compare both posting IDs and source invoices.'},
+  {ref:'CN-014',left:[],right:[-2000],check:'Check whether the credit was issued after cutoff.'},
+  {ref:'001043',left:[30000],right:[30000],check:'Same reference and amount.'},
+  {ref:'CN-011',left:[-3500],right:[-3500],check:'Same reference and amount.'}
+];
+const opening = 50000;
+/** @param {number[]} values */
+const total = values => values.reduce((sum, value) => sum + value, 0);
+/** @param {number} cents */
+const money = cents => (cents < 0 ? '−' : '') + '$' + (Math.abs(cents) / 100).toFixed(2);
+/** @param {number[]} values */
+const display = values => values.length ? values.map(money).join(' + ') : '—';
+/** @param {Entry} row */
+function finding({left, right}) {
+  if (left.length > 1 || right.length > 1) return 'Repeated reference';
+  if (!left.length) return 'Ledger only';
+  if (!right.length) return 'Statement only';
+  return left[0] === right[0] ? 'Matched' : 'Amount differs';
+}
+const statement = opening + total(entries.flatMap(row => row.left));
+const ledger = opening + total(entries.flatMap(row => row.right));
+const reviewRows = entries.filter(row => finding(row) !== 'Matched');
+/** @param {string} id */
+function element(id) {
+  const node = document.getElementById(id);
+  if (!node) throw new Error('Missing control ' + id);
+  return node;
+}
+/** @param {boolean} showAll */
+function render(showAll) {
+  const body = document.querySelector('tbody');
+  if (!body) throw new Error('Missing table');
+  body.replaceChildren();
+  for (const entry of showAll ? entries : reviewRows) {
+    const row = body.insertRow();
+    const label = finding(entry);
+    if (label === 'Matched') row.className = 'ok';
+    const diff = total(entry.left) - total(entry.right);
+    const cells = [entry.ref, display(entry.left), display(entry.right), money(diff), label, entry.check];
+    for (const value of cells) row.insertCell().textContent = value;
+  }
+  element('review').setAttribute('aria-pressed', String(!showAll));
+  element('all').setAttribute('aria-pressed', String(showAll));
+  element('note').textContent = 'Showing ' + body.rows.length + ' of ' + entries.length +
+    ' references. The net difference across the ' + reviewRows.length +
+    ' exceptions is ' + money(statement - ledger) + '.';
+}
+element('statement').textContent = money(statement);
+element('ledger').textContent = money(ledger);
+element('gap').textContent = money(statement - ledger);
+element('review').addEventListener('click', () => render(false));
+element('all').addEventListener('click', () => render(true));
+render(false);
+</script>
+</body>
+</html>
